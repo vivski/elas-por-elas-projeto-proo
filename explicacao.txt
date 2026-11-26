@@ -1,0 +1,9 @@
+O projeto tem algumas classes que se relacionam entre si.
+
+Primeiro, temos a classe abstrata "Usuaria", que guarda as informações em comum, como nome, e-mail, senha e se a conta já foi verificada. A partir dela temos "Cliente" e "Prestadora", que herdam essas informações, mas também possuem seus próprios atributos. A cliente tem um contato de confiança e a prestadora tem uma categoria de serviço e um preço.
+
+Na "Main", a gente consegue ver essas classes funcionando. Primeiro são criados os objetos de cliente e prestadora, depois são feitas as tentativas de login. O acesso só é permitido depois que a conta passa pela verificação.
+
+Também temos as classes relacionadas ao pagamento. A classe "Pagamento" recebe o valor e uma forma de pagamento, que pode ser Pix ou "Cartao". Ela também controla se o dinheiro está retido, se vai ser liberado para a prestadora ou devolvido para a cliente.
+
+O padrão de projeto utilizado é o Strategy. Temos a interface "FormaPagamento", que é implementada pelas classes Pix e Cartao. Assim, a classe Pagamento consegue utilizar diferentes formas de pagamento sem precisar saber exatamente como cada uma funciona. Se quisermos adicionar outra forma de pagamento futuramente, podemos criar uma nova implementação da interface sem precisar mudar a classe Pagamento.
